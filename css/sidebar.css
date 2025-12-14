@@ -1,0 +1,293 @@
+/* =============================
+        RESET GENERAL
+============================= */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* =============================
+      BOTÓN HAMBURGUESA
+============================= */
+.menu-btn {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    background: transparent;
+    border: none;
+    padding: 6px;
+    cursor: pointer;
+    z-index: 3000;
+    border-radius: 10px;
+    transition: .25s ease;
+}
+
+.menu-btn i {
+    color: #1f1f1f;
+    font-size: 22px;
+}
+
+.menu-btn:hover {
+    background: rgba(0,0,0,0.06);
+    backdrop-filter: blur(4px);
+}
+
+/* =============================
+           SIDEBAR
+============================= */
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: #ffffff;
+    border-right: 1px solid #e5e5e5;
+    padding: 20px;
+    transition: .3s ease;
+    z-index: 1500;
+
+    display: flex;
+    flex-direction: column;
+}
+
+/* Sidebar colapsado */
+.sidebar.active {
+    width: 80px;
+    padding: 20px 10px;
+}
+
+/* =============================
+             LOGO
+============================= */
+.logo-container {
+    text-align: center;
+}
+
+.logo-img {
+    width: 110px;
+    transition: .3s ease;
+}
+
+.sidebar.active .logo-img {
+    width: 50px;
+}
+
+.brand {
+    margin-top: 10px;
+    font-size: 20px;
+    font-weight: 600;
+    transition: .3s ease;
+}
+
+.sidebar.active .brand {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* =============================
+              MENÚ
+============================= */
+.nav {
+    margin-top: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 15px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #333;
+    transition: background .2s, color .2s;
+}
+
+.nav-item:hover {
+    background: #eef4ff;
+}
+
+.nav-item.active {
+    background: #dce9ff;
+    font-weight: 600;
+}
+
+/* Colapsado menú */
+.sidebar.active .nav-item {
+    justify-content: center;
+    padding: 12px 0;
+}
+
+.sidebar.active .nav-item span {
+    display: none;
+}
+
+/* =============================
+        LOGOUT ABAJO
+============================= */
+.sidebar-bottom {
+    margin-top: auto;
+    padding-top: 10px;
+}
+
+/* El logout ES un nav-item */
+.nav-item.logout:hover {
+    background: #ffecec;
+    color: #c62828;
+}
+
+/* Colapsado logout */
+.sidebar.active .nav-item.logout {
+    justify-content: center;
+    padding: 12px 0;
+}
+
+.sidebar.active .nav-item.logout span {
+    display: none;
+}
+
+/* =============================
+           ICONOS
+============================= */
+.nav-item i {
+    font-size: 20px;
+}
+
+.sidebar.active .nav-item i {
+    font-size: 22px;
+}
+
+/* =============================
+           CONTENIDO
+============================= */
+.content {
+    margin-left: 250px;
+    padding: 30px;
+    transition: .3s ease;
+}
+
+.content.expanded {
+    margin-left: 80px;
+}
+
+/* =============================
+   FIX FINAL VISUAL LOGOUT
+============================= */
+
+.sidebar .sidebar-bottom .nav-item.logout {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    padding: 12px 15px;
+
+    border-radius: 10px;
+    text-decoration: none !important;
+    color: #333 !important;
+    background: transparent;
+
+    box-sizing: border-box;
+}
+
+/* Hover igual que menú pero rojo */
+.sidebar .sidebar-bottom .nav-item.logout:hover {
+    background: #ffecec;
+    color: #c62828 !important;
+}
+
+/* Alineación colapsado */
+.sidebar.active .sidebar-bottom .nav-item.logout {
+    justify-content: center;
+    padding: 12px 0;
+}
+
+.sidebar.active .sidebar-bottom .nav-item.logout span {
+    display: none;
+}
+
+/* =============================
+   FIX ANCHO LOGOUT ABIERTO
+============================= */
+
+.sidebar-bottom {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.sidebar .sidebar-bottom .nav-item.logout {
+    width: 100%;
+    box-sizing: border-box;
+
+     margin-left: 0;
+    margin-right: 0;
+}
+
+/* =============================
+   FIX DEFINITIVO VISIBILIDAD
+============================= */
+
+/* El sidebar completo ya es flex */
+.sidebar {
+    display: flex;
+    flex-direction: column;
+}
+
+/* El menú ocupa el espacio disponible y scrollea */
+.nav {
+    flex: 1;
+    overflow-y: auto;
+} 
+
+/* El logout NO se mueve */
+.sidebar-bottom {
+    flex-shrink: 0;
+}
+
+/* =============================
+   FIX BOTONES EN UNA SOLA LÍNEA
+============================= */
+
+.nav-item,
+.nav-item.logout {
+    white-space: nowrap;          /* ❌ no saltos de línea */
+    overflow: hidden;             /* oculta exceso */
+    text-overflow: ellipsis;      /* ... elegante */
+    line-height: 1;               /* evita que crezcan */
+}
+
+/* Asegura misma altura visual */
+.nav-item span,
+.nav-item.logout span {
+    flex: 1;
+}
+
+/* =============================
+   FIX DEFINITIVO: MISMA COLUMNA
+============================= */
+
+.sidebar.active .nav-item,
+.sidebar.active .nav-item.logout {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+/* =============================
+   FIX REAL SIDEBAR CERRADO
+============================= */
+
+/* 1️⃣ elimina el hueco bajo el logo al cerrar */
+.sidebar.active .nav {
+    margin-top: 10px;   /* antes 25px */
+}
+
+/* 2️⃣ asegura misma columna visual de iconos */
+.sidebar.active .nav-item {
+    justify-content: center;
+}
+

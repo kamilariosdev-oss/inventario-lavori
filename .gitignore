@@ -1,0 +1,10 @@
+# Archivos sensibles
+db.php
+
+# XAMPP
+.htaccess
+*.log
+
+# Sistema
+.DS_Store
+Thumbs.db
